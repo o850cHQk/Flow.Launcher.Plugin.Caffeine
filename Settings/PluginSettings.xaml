@@ -10,6 +10,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <StackPanel Grid.Row="0" Orientation="Vertical" VerticalAlignment="Top">
@@ -62,6 +63,25 @@
                                VerticalAlignment="Center"
                                Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
                     <TextBlock Text="Show tray icon when caffeine is active" 
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </CheckBox>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Orientation="Vertical" VerticalAlignment="Top">
+            <CheckBox x:Name="KeepAwakeOnLidCloseCheckBox"
+                      VerticalAlignment="Center"
+                      Margin="0,10,0,10"
+                      ToolTip="Temporarily sets the Windows lid-close action to 'Do nothing' (plugged in and on battery) while Caffeine is active, then restores it when Caffeine stops."
+                      Checked="KeepAwakeOnLidCloseCheckBox_Changed"
+                      Unchecked="KeepAwakeOnLidCloseCheckBox_Changed">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" 
+                               Text="&#xE7F7;" 
+                               FontSize="16" 
+                               Margin="0,0,8,0" 
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
+                    <TextBlock Text="Keep awake when the lid is closed" 
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </CheckBox>
