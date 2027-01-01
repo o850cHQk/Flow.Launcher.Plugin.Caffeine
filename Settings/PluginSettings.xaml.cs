@@ -31,6 +31,7 @@ public partial class PluginSettings : UserControl
         StartWithFlowLauncherCheckBox.IsChecked = _settings.StartWithFlowLauncher;
         SendNotificationsCheckBox.IsChecked = _settings.SendNotifications;
         ShowTrayIconCheckBox.IsChecked = _settings.ShowTrayIcon;
+        KeepAwakeOnLidCloseCheckBox.IsChecked = _settings.KeepAwakeOnLidClose;
         _isLoading = false;
     }
 
@@ -52,11 +53,18 @@ public partial class PluginSettings : UserControl
             SaveSettings();
     }
 
+    private void KeepAwakeOnLidCloseCheckBox_Changed(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (!_isLoading)
+            SaveSettings();
+    }
+
     private void SaveSettings()
     {
         _settings.StartWithFlowLauncher = StartWithFlowLauncherCheckBox.IsChecked ?? false;
         _settings.SendNotifications = SendNotificationsCheckBox.IsChecked ?? true;
         _settings.ShowTrayIcon = ShowTrayIconCheckBox.IsChecked ?? true;
+        _settings.KeepAwakeOnLidClose = KeepAwakeOnLidCloseCheckBox.IsChecked ?? false;
 
         _context.API.SaveSettingJsonStorage<Settings>();
 

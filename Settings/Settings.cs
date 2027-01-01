@@ -26,4 +26,10 @@ public class Settings
     /// Whether to keep the display turned on when caffeine is active
     /// </summary>
     public bool KeepDisplayOn { get; set; } = true;
+
+    /// <summary>
+    /// Whether to keep the computer awake when the lid is closed while caffeine is active.
+    /// Temporarily sets the Windows lid-close action to "Do nothing" for AC and battery.
+    /// </summary>
+    public bool KeepAwakeOnLidClose { get; set; } = false;
 }

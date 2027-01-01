@@ -39,6 +39,9 @@ public class Caffeine : IPlugin, ISettingProvider, IDisposable
         _settings = context.API.LoadSettingJsonStorage<Settings.Settings>();
         _iconPath = Path.Combine(context.CurrentPluginMetadata.PluginDirectory, "Images/icon.png");
 
+        // Restore the lid-close action if a previous session crashed while the override was active.
+        RestoreLidOverride();
+
         if (_settings.StartWithFlowLauncher)
         {
             StartCaffeine();
@@ -235,6 +238,9 @@ public class Caffeine : IPlugin, ISettingProvider, IDisposable
             PowerUtilities.PreventPowerSave(_settings.KeepDisplayOn);
             IsActive = true;
 
+            if (_settings.KeepAwakeOnLidClose)
+                ApplyLidOverride();
+
             if (duration.HasValue)
             {
                 _timer = new CaffeineTimer();
@@ -289,6 +295,7 @@ public class Caffeine : IPlugin, ISettingProvider, IDisposable
         if (IsActive)
         {
             PowerUtilities.Shutdown();
+            RestoreLidOverride();
             IsActive = false;
             _activeDuration = null;
 
@@ -346,8 +353,34 @@ public class Caffeine : IPlugin, ISettingProvider, IDisposable
     /// </summary>
     internal void UpdatePowerSettings()
     {
-        if (IsActive)
-            PowerUtilities.PreventPowerSave(_settings.KeepDisplayOn);
+        if (!IsActive)
+            return;
+
+        PowerUtilities.PreventPowerSave(_settings.KeepDisplayOn);
+        if (_settings.KeepAwakeOnLidClose)
+            ApplyLidOverride();
+        else
+            RestoreLidOverride();
+    }
+
+    private void ApplyLidOverride()
+    {
+        if (!LidOverride.Apply())
+        {
+            _context.API.ShowMsg("Caffeine - Flow Launcher ☕",
+                "Could not set the lid-close action to 'Do nothing'. Check your power settings permissions.",
+                _iconPath);
+        }
+    }
+
+    private void RestoreLidOverride()
+    {
+        if (!LidOverride.Restore())
+        {
+            _context.API.ShowMsg("Caffeine - Flow Launcher ☕",
+                "Could not restore the original lid-close action. It may still be set to 'Do nothing'.",
+                _iconPath);
+        }
     }
 
     /// <summary>

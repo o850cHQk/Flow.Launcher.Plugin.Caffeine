@@ -37,6 +37,13 @@ Right-click the tray icon for quick access to toggle keeping the screen active, 
 > **Note:**  
 > The image above show the default settings for the plugin.
 
+**Keep awake when the lid is closed** is off by default. When enabled and Caffeine is active, the plugin temporarily sets the Windows lid-close action to *Do nothing* (both plugged in and on battery) and restores your previous values when Caffeine stops or expires. If the plugin crashes or is killed, the original values are restored the next time it loads. The setting can fail if your machine or policy does not allow changing power settings; you'll get a notification in that case.
+
+> **Warning:**  
+> A laptop that stays awake with the lid closed can overheat and drain its battery if put in a bag. Use with care.
+
+The override applies to the power plan that is active when Caffeine starts. If you switch plans while Caffeine is running, the new plan's own lid-close setting applies.
+
 ## Installation
 
 1. Install [flow launcher](https://github.com/Flow-Launcher/Flow.Launcher) if you haven't already.
